@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study for {{COMPANY}} - {{BRAND_NAME}}</title>
+<style>
+@import url('{{FONT_IMPORT_URL}}');
+
+:root {
+  --bg: {{COLOR_BG}};
+  --surface: {{COLOR_CARD_BG}};
+  --border: {{COLOR_CARD_BORDER}};
+  --accent: {{COLOR_ACCENT}};
+  --text: {{COLOR_TEXT_PRIMARY}};
+  --text-secondary: {{COLOR_TEXT_SECONDARY}};
+  --text-muted: {{COLOR_TEXT_MUTED}};
+  --text-dim: {{COLOR_TEXT_DIM}};
+  --dark-bg: {{COLOR_DARK_BG}};
+  --dark-text: {{COLOR_DARK_TEXT}};
+  --heading-font: '{{FONT_HEADING}}', sans-serif;
+  --body-font: '{{FONT_BODY}}', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: var(--body-font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  padding: 80px 48px;
+  border-bottom: 4px dashed var(--accent);
+}
+
+.hero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--heading-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--heading-font);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--dark-text);
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  max-width: 680px;
+}
+
+.headline-stats {
+  background: var(--text);
+  color: var(--bg);
+  padding: 48px;
+  margin: -40px auto 0;
+  max-width: 920px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.15);
+}
+
+.headline-stat { text-align: center; }
+
+.headline-stat-num {
+  font-family: var(--heading-font);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+}
+
+.headline-stat-label {
+  font-family: var(--heading-font);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+}
+
+.body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 48px;
+}
+
+.section { margin-bottom: 64px; }
+
+.section-num {
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-h {
+  font-family: var(--heading-font);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.section-body p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.pull-quote {
+  border-left: 4px dashed var(--accent);
+  padding: 24px 32px;
+  margin: 32px 0;
+  font-family: var(--heading-font);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  font-style: italic;
+}
+
+.pull-quote-attr {
+  margin-top: 16px;
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.playbook {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 32px 0;
+}
+
+.playbook-h {
+  font-family: var(--heading-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.play {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.play:last-child { border-bottom: none; }
+
+.play-num {
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.play-title {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.play-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.results {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  padding: 80px 48px;
+}
+
+.results-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.results-eyebrow {
+  font-family: var(--heading-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.results-h {
+  font-family: var(--heading-font);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--dark-text);
+  margin-bottom: 48px;
+  max-width: 720px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.result-card {
+  border-top: 4px dashed var(--accent);
+  padding-top: 24px;
+}
+
+.result-num {
+  font-family: var(--heading-font);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.result-label {
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark-text);
+  margin-bottom: 6px;
+}
+
+.result-detail {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.55);
+}
+
+.cta-strip {
+  background: var(--accent);
+  color: var(--text);
+  padding: 64px 48px;
+  text-align: center;
+}
+
+.cta-strip-eyebrow {
+  font-family: var(--heading-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cta-strip-h {
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.cta-strip-text {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 32px;
+  opacity: 0.85;
+}
+
+.cta-strip-button {
+  display: inline-block;
+  background: var(--text);
+  color: var(--bg);
+  padding: 16px 36px;
+  border-radius: 6px;
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.foot {
+  padding: 32px 48px;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.foot a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .hero, .body, .results, .cta-strip { padding: 56px 24px; }
+  .hero-title { font-size: 36px; }
+  .headline-stats { grid-template-columns: 1fr; gap: 24px; padding: 32px; margin: -24px 16px 0; }
+  .headline-stat-num { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Prepared for {{COMPANY}} - {{DATE}}</div>
+    <h1 class="hero-title">{{HERO_TITLE}}</h1>
+    <p class="hero-sub">{{HERO_SUB}}</p>
+  </div>
+</section>
+
+<div class="headline-stats">
+  <div class="headline-stat">
+    <div class="headline-stat-num">{{STAT_1_VALUE}}</div>
+    <div class="headline-stat-label">{{STAT_1_LABEL}}</div>
+  </div>
+  <div class="headline-stat">
+    <div class="headline-stat-num">{{STAT_2_VALUE}}</div>
+    <div class="headline-stat-label">{{STAT_2_LABEL}}</div>
+  </div>
+  <div class="headline-stat">
+    <div class="headline-stat-num">{{STAT_3_VALUE}}</div>
+    <div class="headline-stat-label">{{STAT_3_LABEL}}</div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="section">
+    <div class="section-num">01 - Challenge</div>
+    <h2 class="section-h">{{CHALLENGE_HEADLINE}}</h2>
+    <div class="section-body">
+      <p>{{CHALLENGE_PARA_1}}</p>
+      <p>{{CHALLENGE_PARA_2}}</p>
+    </div>
+    <div class="pull-quote">
+      "{{CHALLENGE_QUOTE}}"
+      <div class="pull-quote-attr">{{CHALLENGE_QUOTE_ATTR}}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-num">02 - Solution</div>
+    <h2 class="section-h">{{SOLUTION_HEADLINE}}</h2>
+    <div class="section-body">
+      <p>{{SOLUTION_PARA_1}}</p>
+    </div>
+
+    <div class="playbook">
+      <div class="playbook-h">The playbook</div>
+      <div class="play">
+        <div class="play-num">01</div>
+        <div>
+          <div class="play-title">{{PLAY_1_TITLE}}</div>
+          <div class="play-text">{{PLAY_1_TEXT}}</div>
+        </div>
+      </div>
+      <div class="play">
+        <div class="play-num">02</div>
+        <div>
+          <div class="play-title">{{PLAY_2_TITLE}}</div>
+          <div class="play-text">{{PLAY_2_TEXT}}</div>
+        </div>
+      </div>
+      <div class="play">
+        <div class="play-num">03</div>
+        <div>
+          <div class="play-title">{{PLAY_3_TITLE}}</div>
+          <div class="play-text">{{PLAY_3_TEXT}}</div>
+        </div>
+      </div>
+      <div class="play">
+        <div class="play-num">04</div>
+        <div>
+          <div class="play-title">{{PLAY_4_TITLE}}</div>
+          <div class="play-text">{{PLAY_4_TEXT}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-num">03 - Why this matters for {{COMPANY}}</div>
+    <h2 class="section-h">{{RELEVANCE_HEADLINE}}</h2>
+    <div class="section-body">
+      <p>{{RELEVANCE_PARA_1}}</p>
+      <p>{{RELEVANCE_PARA_2}}</p>
+    </div>
+  </div>
+
+</div>
+
+<section class="results">
+  <div class="results-inner">
+    <div class="results-eyebrow">Results - 90 Days</div>
+    <h2 class="results-h">{{RESULTS_HEADLINE}}</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">{{RESULT_1_VALUE}}</div>
+        <div class="result-label">{{RESULT_1_LABEL}}</div>
+        <div class="result-detail">{{RESULT_1_DETAIL}}</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">{{RESULT_2_VALUE}}</div>
+        <div class="result-label">{{RESULT_2_LABEL}}</div>
+        <div class="result-detail">{{RESULT_2_DETAIL}}</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">{{RESULT_3_VALUE}}</div>
+        <div class="result-label">{{RESULT_3_LABEL}}</div>
+        <div class="result-detail">{{RESULT_3_DETAIL}}</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">{{RESULT_4_VALUE}}</div>
+        <div class="result-label">{{RESULT_4_LABEL}}</div>
+        <div class="result-detail">{{RESULT_4_DETAIL}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="cta-strip-eyebrow">For {{COMPANY}}</div>
+  <h2 class="cta-strip-h">{{CTA_HEADLINE}}</h2>
+  <p class="cta-strip-text">{{CTA_TEXT}}</p>
+  <a href="{{CTA_LINK}}" class="cta-strip-button">{{CTA_BUTTON_TEXT}}</a>
+</section>
+
+<footer class="foot">
+  {{FOOTER_TEXT}} - <a href="{{BRAND_URL}}">{{BRAND_NAME}}</a> - {{DATE}}
+</footer>
+
+</body>
+</html>

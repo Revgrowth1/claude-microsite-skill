@@ -1,0 +1,69 @@
+{
+  "_comment": "Copy this file to brand.json and customize. The microsite skill reads brand.json before generating any output. All tokens here map to {{TOKEN}} placeholders in the templates.",
+
+  "brand": {
+    "name": "Your Company",
+    "tagline": "What you do, in one short sentence",
+    "url": "https://yourcompany.com",
+    "footer_text": "Your Company - Personalized Microsite"
+  },
+
+  "colors": {
+    "_comment": "All values must be hex (#RRGGBB or #RRGGBBAA). The accent color is your brand pop color - used for highlights, badges, key numbers.",
+    "background": "#FAF9F6",
+    "text_primary": "#000000",
+    "text_secondary": "#333333",
+    "text_muted": "#555555",
+    "text_dim": "#999999",
+    "accent": "#FFA500",
+    "accent_glow": "rgba(255, 165, 0, 0.15)",
+    "card_bg": "#FFFFFF",
+    "card_border": "#E5E5E5",
+    "dark_bg": "#1A1A1A",
+    "dark_text": "#F0F0F0"
+  },
+
+  "fonts": {
+    "_comment": "If you change fonts, update BOTH the family name AND the import_url so they match. Use https://fonts.google.com to build a new import URL.",
+    "heading": "Montserrat",
+    "body": "Aleo",
+    "heading_weight": "800",
+    "import_url": "https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+  },
+
+  "output": {
+    "_comment": "Where generated microsites are saved. Path is expanded - ~ resolves to your home directory.",
+    "directory": "~/Downloads/microsites"
+  },
+
+  "_examples": {
+    "_comment": "Sample alternate brand configs to inspire your own. Delete or ignore.",
+    "dark_premium": {
+      "colors": {
+        "background": "#0A0A0A",
+        "text_primary": "#F0F0F0",
+        "text_secondary": "#CCCCCC",
+        "text_muted": "#888888",
+        "accent": "#10B981",
+        "card_bg": "#1A1A1A",
+        "card_border": "#2A2A2A"
+      }
+    },
+    "blue_corporate": {
+      "colors": {
+        "background": "#FFFFFF",
+        "text_primary": "#0F172A",
+        "text_secondary": "#334155",
+        "text_muted": "#64748B",
+        "accent": "#2563EB",
+        "card_bg": "#F8FAFC",
+        "card_border": "#E2E8F0"
+      },
+      "fonts": {
+        "heading": "Inter",
+        "body": "Inter",
+        "import_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      }
+    }
+  }
+}

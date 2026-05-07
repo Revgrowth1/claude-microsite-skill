@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{HEADLINE}} - {{COMPANY}}</title>
+<style>
+@import url('{{FONT_IMPORT_URL}}');
+
+:root {
+  --bg: {{COLOR_BG}};
+  --surface: {{COLOR_CARD_BG}};
+  --border: {{COLOR_CARD_BORDER}};
+  --accent: {{COLOR_ACCENT}};
+  --text: {{COLOR_TEXT_PRIMARY}};
+  --text-secondary: {{COLOR_TEXT_SECONDARY}};
+  --text-muted: {{COLOR_TEXT_MUTED}};
+  --text-dim: {{COLOR_TEXT_DIM}};
+  --dark-bg: {{COLOR_DARK_BG}};
+  --heading-font: '{{FONT_HEADING}}', sans-serif;
+  --body-font: '{{FONT_BODY}}', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: var(--body-font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 60px;
+  right: 60px;
+  width: 280px;
+  height: 280px;
+  background: var(--accent);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.eyebrow {
+  font-family: var(--heading-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-headline {
+  font-family: var(--heading-font);
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 32px;
+  max-width: 920px;
+}
+
+.hero-headline .accent { color: var(--accent); }
+
+.hero-sub {
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 64px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-stat-num {
+  font-family: var(--heading-font);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.body-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 48px;
+}
+
+.section-eyebrow {
+  font-family: var(--heading-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section-h {
+  font-family: var(--heading-font);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+  max-width: 800px;
+}
+
+.section-lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.proof-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.proof-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.proof-num {
+  font-family: var(--heading-font);
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.proof-label {
+  font-family: var(--heading-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.proof-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.approach-block {
+  background: var(--dark-bg);
+  border-radius: 24px;
+  padding: 64px 48px;
+  margin-bottom: 64px;
+  color: #fff;
+}
+
+.approach-block .section-eyebrow { color: var(--accent); }
+.approach-block .section-h { color: #fff; }
+.approach-block .section-lead { color: rgba(255,255,255,0.65); }
+
+.approach-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.approach-step {
+  border-left: 2px solid rgba(255,255,255,0.1);
+  padding-left: 20px;
+}
+
+.approach-num {
+  font-family: var(--heading-font);
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.approach-title {
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.approach-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.6);
+}
+
+.cta-section {
+  background: var(--text);
+  color: var(--bg);
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.cta-eyebrow {
+  font-family: var(--heading-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.cta-headline {
+  font-family: var(--heading-font);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--bg);
+}
+
+.cta-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.65);
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text);
+  padding: 18px 36px;
+  border-radius: 8px;
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.cta-button:hover { transform: translateY(-2px); }
+
+.foot {
+  padding: 32px 48px;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-size: 12px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+}
+
+.foot a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .hero { padding: 60px 24px; }
+  .hero-stats { gap: 32px; }
+  .body-section, .approach-block, .cta-section { padding: 56px 24px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Prepared for {{COMPANY}} - {{DATE}}</div>
+    <h1 class="hero-headline">{{HEADLINE_PART_1}} <span class="accent">{{HEADLINE_ACCENT}}</span> {{HEADLINE_PART_2}}</h1>
+    <p class="hero-sub">{{HERO_SUB}}</p>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">{{HERO_STAT_1_VALUE}}</div>
+        <div class="hero-stat-label">{{HERO_STAT_1_LABEL}}</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">{{HERO_STAT_2_VALUE}}</div>
+        <div class="hero-stat-label">{{HERO_STAT_2_LABEL}}</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">{{HERO_STAT_3_VALUE}}</div>
+        <div class="hero-stat-label">{{HERO_STAT_3_LABEL}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="body-section">
+  <div class="section-eyebrow">Why {{COMPANY}}</div>
+  <h2 class="section-h">{{INSIGHT_HEADLINE}}</h2>
+  <p class="section-lead">{{INSIGHT_LEAD}}</p>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-num">{{PROOF_1_NUM}}</div>
+      <div class="proof-label">{{PROOF_1_LABEL}}</div>
+      <p class="proof-text">{{PROOF_1_TEXT}}</p>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">{{PROOF_2_NUM}}</div>
+      <div class="proof-label">{{PROOF_2_LABEL}}</div>
+      <p class="proof-text">{{PROOF_2_TEXT}}</p>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">{{PROOF_3_NUM}}</div>
+      <div class="proof-label">{{PROOF_3_LABEL}}</div>
+      <p class="proof-text">{{PROOF_3_TEXT}}</p>
+    </div>
+  </div>
+
+  <div class="approach-block">
+    <div class="section-eyebrow">Our approach</div>
+    <h2 class="section-h">{{APPROACH_HEADLINE}}</h2>
+    <p class="section-lead">{{APPROACH_LEAD}}</p>
+
+    <div class="approach-steps">
+      <div class="approach-step">
+        <div class="approach-num">01</div>
+        <div class="approach-title">{{APPROACH_1_TITLE}}</div>
+        <p class="approach-text">{{APPROACH_1_TEXT}}</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-num">02</div>
+        <div class="approach-title">{{APPROACH_2_TITLE}}</div>
+        <p class="approach-text">{{APPROACH_2_TEXT}}</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-num">03</div>
+        <div class="approach-title">{{APPROACH_3_TITLE}}</div>
+        <p class="approach-text">{{APPROACH_3_TEXT}}</p>
+      </div>
+      <div class="approach-step">
+        <div class="approach-num">04</div>
+        <div class="approach-title">{{APPROACH_4_TITLE}}</div>
+        <p class="approach-text">{{APPROACH_4_TEXT}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-eyebrow">Next step</div>
+  <h2 class="cta-headline">{{CTA_HEADLINE}}</h2>
+  <p class="cta-sub">{{CTA_SUB}}</p>
+  <a href="{{CTA_LINK}}" class="cta-button">{{CTA_BUTTON_TEXT}}</a>
+</section>
+
+<footer class="foot">
+  {{FOOTER_TEXT}} - <a href="{{BRAND_URL}}">{{BRAND_NAME}}</a>
+</footer>
+
+</body>
+</html>
